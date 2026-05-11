@@ -1,0 +1,552 @@
+---
+import { departments } from '../data/departments.js';
+
+export function getStaticPaths() {
+  return departments.map(d => ({ params: { dept: d.slug }, props: d }));
+}
+
+const { slug } = Astro.props;
+const dept = Astro.props;
+const otherDepts = departments.filter(d => d.slug !== slug);
+
+const title = `Ascenseur Maison ${dept.name} (${dept.dept}) | Devis Gratuit — ÉlévateurIDF`;
+const description = dept.description;
+---
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="keywords" content={`ascenseur maison ${dept.name.toLowerCase()}, ascenseur privatif ${dept.dept}, devis ascenseur ${dept.name.toLowerCase()}, élévateur pmr ${dept.dept}`} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <link rel="canonical" href={`https://elevateurdif.fr/${dept.slug}`} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- NAV -->
+<header>
+  <nav class="navbar">
+    <a href="/" class="logo"><svg class="logo-icon" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.5"/><rect x="5" y="8" width="12" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 11v3M11 14l-1.5-1.5M11 14l1.5-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Élévateur<span>IDF</span></a>
+    <div class="nav-center">
+      <a href="/#comment-ca-marche">Comment ça marche</a>
+      <a href="/#aides">Aides</a>
+      <a href="/#departements">Départements</a>
+      <a href="/#faq">FAQ</a>
+    </div>
+    <div class="nav-right">
+      <span class="nav-phone">📞 Service gratuit</span>
+      <a href="#devis" class="btn-nav">Devis gratuit →</a>
+    </div>
+  </nav>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="container">
+    <a href="/">Accueil</a>
+    <span>›</span>
+    <a href="/#departements">Île-de-France</a>
+    <span>›</span>
+    <span>{dept.name} ({dept.dept})</span>
+  </div>
+</div>
+
+<!-- HERO DÉPARTEMENT -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="dept-badge">
+      <span class="dept-icon-lg">{dept.icon}</span>
+      <span>Département {dept.dept} — {dept.name}</span>
+    </div>
+    <h1>Ascenseur de maison en <em>{dept.name}</em> — Devis gratuit</h1>
+    <p class="hero-desc">{dept.intro}</p>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Devis comparés</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat">
+        <span class="stat-num">48h</span>
+        <span class="stat-label">Délai réponse</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat">
+        <span class="stat-num">70%</span>
+        <span class="stat-label">Aide possible</span>
+      </div>
+    </div>
+
+    <div class="specificites">
+      <p class="spec-title">Spécificités {dept.name} :</p>
+      <ul>
+        {dept.specificites.map(s => <li>{s}</li>)}
+      </ul>
+    </div>
+
+    <div class="certifs">
+      <span class="certif-badge">🏆 Installateurs certifiés</span>
+      <span class="certif-badge">🛡️ Assurance décennale</span>
+      <span class="certif-badge">✓ Gratuit & sans engagement</span>
+    </div>
+  </div>
+
+  <div class="hero-right" id="devis">
+    <div id="form-container" class="form-card">
+      <div class="form-header">
+        <div class="form-rating">⭐⭐⭐⭐⭐ <span>4,8/5 — 127 avis</span></div>
+        <h2 class="form-title">Devis gratuit en {dept.name}</h2>
+        <p class="form-subtitle">Réponse d'un installateur local <strong>sous 48h</strong></p>
+      </div>
+      <form id="lead-form" action="https://formspree.io/f/mzdoywpr" method="POST">
+        <div class="form-row">
+          <div class="field">
+            <label>Prénom *</label>
+            <input type="text" name="prenom" placeholder="Jean" required />
+          </div>
+          <div class="field">
+            <label>Nom *</label>
+            <input type="text" name="nom" placeholder="Dupont" required />
+          </div>
+        </div>
+        <div class="field">
+          <label>Téléphone *</label>
+          <input type="tel" name="tel" placeholder="06 12 34 56 78" required />
+        </div>
+        <div class="field">
+          <label>Email *</label>
+          <input type="email" name="email" placeholder="jean@email.com" required />
+        </div>
+        <div class="field">
+          <label>Ville *</label>
+          <input type="text" name="ville" placeholder={`Ville en ${dept.name}…`} required />
+        </div>
+        <input type="hidden" name="dept" value={`${dept.name} (${dept.dept})`} />
+        <div class="field">
+          <label>Type de projet *</label>
+          <select name="projet" required>
+            <option value="" disabled selected>Sélectionnez</option>
+            <option>Ascenseur 2 niveaux</option>
+            <option>Ascenseur 3 niveaux ou plus</option>
+            <option>Mini-ascenseur / élévateur PMR</option>
+            <option>Monte-escalier</option>
+            <option>Je ne sais pas encore</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Budget estimé</label>
+          <select name="budget">
+            <option value="" disabled selected>Optionnel</option>
+            <option>Moins de 10 000 €</option>
+            <option>10 000 – 20 000 €</option>
+            <option>20 000 – 30 000 €</option>
+            <option>Plus de 30 000 €</option>
+            <option>Je ne sais pas</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Message (optionnel)</label>
+          <textarea name="message" placeholder="Décrivez votre projet…"></textarea>
+        </div>
+        <button type="submit" class="btn-submit">
+          <span class="btn-submit-text">Recevoir mes devis gratuits →</span>
+          <span class="btn-submit-loading" style="display:none">Envoi en cours…</span>
+        </button>
+        <div class="form-guarantees">
+          <span>🔒 Données protégées</span>
+          <span>✓ Zéro démarchage abusif</span>
+          <span>✓ 100% gratuit</span>
+        </div>
+      </form>
+    </div>
+    <div class="success-msg" id="success-msg">
+      <div class="success-icon">✓</div>
+      <h3>Demande bien reçue !</h3>
+      <p>Un installateur certifié en {dept.name} vous contacte sous 48h.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VILLES -->
+<section class="section-villes">
+  <div class="container">
+    <p class="section-label">Couverture locale</p>
+    <h2 class="section-title">Nos installateurs interviennent dans tout le {dept.dept}</h2>
+    <div class="villes-grid">
+      {dept.villes.map(ville => (
+        <a href="#devis" class="ville-card">
+          <span class="ville-nom">{ville}</span>
+          <span class="ville-dept">{dept.dept} — {dept.name}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- PRIX -->
+<section class="section-prix">
+  <div class="container">
+    <p class="section-label">Tarifs indicatifs</p>
+    <h2 class="section-title">Prix d'un ascenseur en {dept.name}</h2>
+    <p class="prix-intro">Ces fourchettes sont indicatives. Le prix final dépend du type d'ascenseur, du nombre de niveaux et des contraintes de votre logement. Obtenez un devis précis gratuitement.</p>
+    <div class="prix-grid">
+      <div class="prix-card">
+        <h3>Ascenseur autoportant</h3>
+        <p class="prix-type">2 niveaux · Le plus populaire</p>
+        <div class="prix-range">
+          <span class="prix-from">À partir de</span>
+          <span class="prix-amount">13 000 €</span>
+          <span class="prix-to">jusqu'à 20 000 € HT</span>
+        </div>
+        <ul class="prix-includes">
+          <li>✓ Fourniture et installation</li>
+          <li>✓ Gaine autoportante</li>
+          <li>✓ Mise en service</li>
+        </ul>
+        <a href="#devis" class="btn-primary btn-or">Devis gratuit →</a>
+      </div>
+      <div class="prix-card prix-card-featured">
+        <div class="prix-badge-pop">Le plus demandé</div>
+        <h3>Ascenseur avec gaine</h3>
+        <p class="prix-type">2 à 3 niveaux · Standard</p>
+        <div class="prix-range">
+          <span class="prix-from">À partir de</span>
+          <span class="prix-amount">16 000 €</span>
+          <span class="prix-to">jusqu'à 25 000 € HT</span>
+        </div>
+        <ul class="prix-includes">
+          <li>✓ Gaine maçonnée incluse</li>
+          <li>✓ Finitions personnalisables</li>
+          <li>✓ Garantie décennale</li>
+        </ul>
+        <a href="#devis" class="btn-primary btn-or">Devis gratuit →</a>
+      </div>
+      <div class="prix-card">
+        <h3>Monte-escalier</h3>
+        <p class="prix-type">1 escalier · Solution économique</p>
+        <div class="prix-range">
+          <span class="prix-from">À partir de</span>
+          <span class="prix-amount">3 500 €</span>
+          <span class="prix-to">jusqu'à 8 000 € HT</span>
+        </div>
+        <ul class="prix-includes">
+          <li>✓ Fixation sur escalier existant</li>
+          <li>✓ Installation rapide (1 jour)</li>
+          <li>✓ Maintenance incluse 1 an</li>
+        </ul>
+        <a href="#devis" class="btn-primary btn-or">Devis gratuit →</a>
+      </div>
+    </div>
+    <p class="prix-note">💡 Après MaPrimeAdapt' et aides cumulées, le reste à charge peut être réduit jusqu'à <strong>70%</strong>. Nos partenaires vous accompagnent dans les démarches.</p>
+  </div>
+</section>
+
+<!-- AUTRES DÉPARTEMENTS -->
+<section class="section-autres-depts">
+  <div class="container">
+    <p class="section-label">Île-de-France</p>
+    <h2 class="section-title">Autres départements</h2>
+    <div class="dept-grid">
+      {otherDepts.map(d => (
+        <a href={`/${d.slug}`} class="dept-card">
+          <span class="dept-icon">{d.icon}</span>
+          <div class="dept-info">
+            <span class="dept-name">{d.name}</span>
+            <span class="dept-num">Département {d.dept}</span>
+          </div>
+          <span class="dept-arrow">→</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="section-cta-final">
+  <div class="container cta-final-inner">
+    <div>
+      <p class="section-label section-label-light">Prêt à démarrer ?</p>
+      <h2 class="section-title section-title-light">Obtenez vos devis en {dept.name} dès aujourd'hui</h2>
+      <p class="cta-final-desc">Service gratuit · Sans engagement · Réponse sous 48h</p>
+    </div>
+    <div class="cta-final-actions">
+      <a href="#devis" class="btn-primary btn-or btn-large">Demander mes devis gratuits →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="logo logo-light"><svg class="logo-icon" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.5"/><rect x="5" y="8" width="12" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 11v3M11 14l-1.5-1.5M11 14l1.5-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Élévateur<span>IDF</span></a>
+      <p>Service gratuit de mise en relation avec des installateurs d'ascenseurs certifiés en Île-de-France.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Départements</h4>
+      <ul>
+        {departments.slice(0, 4).map(d => (
+          <li><a href={`/${d.slug}`}>{d.name} ({d.dept})</a></li>
+        ))}
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>&nbsp;</h4>
+      <ul>
+        {departments.slice(4).map(d => (
+          <li><a href={`/${d.slug}`}>{d.name} ({d.dept})</a></li>
+        ))}
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Informations</h4>
+      <ul>
+        <li><a href="/#faq">FAQ</a></li>
+        <li><a href="/#aides">Aides financières</a></li>
+        <li><a href="/#comment-ca-marche">Comment ça marche</a></li>
+        <li><a href="#">Mentions légales</a></li>
+        <li><a href="#">Politique de confidentialité</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 ÉlévateurIDF — Mise en relation gratuite pour particuliers en Île-de-France</p>
+  </div>
+</footer>
+
+</body>
+</html>
+
+<style>
+  :root {
+    --noir: #0e0e0e;
+    --blanc: #f8f6f1;
+    --or: #c9a84c;
+    --or-hover: #e0bd6a;
+    --gris: #6b6b6b;
+    --gris-clair: #e8e6e1;
+    --gris-bg: #f2f0eb;
+    --rayon: 6px;
+    --rayon-lg: 12px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--blanc); color: var(--noir); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+  /* NAV */
+  header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(248,246,241,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.08); }
+  .navbar { max-width: 1200px; margin: 0 auto; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--noir); text-decoration: none; }
+  .logo span { color: var(--or); }
+  .logo-light { color: var(--blanc); }
+  .logo-light span { color: var(--or); }
+  .nav-center { display: flex; gap: 1.8rem; }
+  .nav-center a { font-size: 0.88rem; color: var(--gris); text-decoration: none; transition: color 0.2s; }
+  .nav-center a:hover { color: var(--noir); }
+  .nav-right { display: flex; align-items: center; gap: 1.2rem; }
+  .nav-phone { font-size: 0.82rem; color: var(--gris); }
+  .btn-nav { background: var(--noir); color: var(--blanc); padding: 0.6rem 1.3rem; font-size: 0.85rem; font-weight: 500; text-decoration: none; border-radius: var(--rayon); transition: all 0.2s; }
+  .btn-nav:hover { background: var(--or); color: var(--noir); }
+
+  /* BREADCRUMB */
+  .breadcrumb { background: var(--gris-bg); border-bottom: 1px solid var(--gris-clair); padding: 0.7rem 0; margin-top: 72px; }
+  .breadcrumb .container { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+  .breadcrumb a { font-size: 0.78rem; color: var(--gris); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--or); }
+  .breadcrumb span { font-size: 0.78rem; color: var(--gris); }
+  .breadcrumb span:last-child { color: var(--noir); font-weight: 500; }
+
+  /* HERO */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 40px); }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 4rem 3rem 4rem 4rem; }
+  .dept-badge { display: inline-flex; align-items: center; gap: 0.6rem; background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25); color: #a07830; font-size: 0.78rem; font-weight: 500; padding: 0.4rem 1rem; border-radius: 999px; width: fit-content; margin-bottom: 1.5rem; }
+  .dept-icon-lg { font-size: 1.1rem; }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 700; line-height: 1.15; margin-bottom: 1.2rem; }
+  h1 em { font-style: normal; color: var(--or); }
+  .hero-desc { font-size: 0.95rem; color: var(--gris); max-width: 500px; margin-bottom: 2rem; font-weight: 300; line-height: 1.75; }
+  .hero-stats { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.8rem; }
+  .stat { display: flex; flex-direction: column; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; line-height: 1; }
+  .stat-label { font-size: 0.72rem; color: var(--gris); margin-top: 4px; }
+  .stat-sep { width: 1px; height: 36px; background: var(--gris-clair); }
+  .specificites { margin-bottom: 1.8rem; }
+  .spec-title { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gris); margin-bottom: 0.7rem; }
+  .specificites ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .specificites li { font-size: 0.88rem; color: var(--gris); padding-left: 1.2rem; position: relative; font-weight: 300; }
+  .specificites li::before { content: '→'; color: var(--or); position: absolute; left: 0; font-size: 0.8rem; }
+  .certifs { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .certif-badge { font-size: 0.75rem; font-weight: 500; color: var(--gris); background: var(--gris-bg); border: 1px solid var(--gris-clair); padding: 0.3rem 0.8rem; border-radius: 999px; }
+
+  /* FORM */
+  .hero-right { background: var(--noir); display: flex; flex-direction: column; justify-content: center; padding: 4rem 4rem 4rem 3rem; overflow-y: auto; }
+  .form-card { display: flex; flex-direction: column; }
+  .form-header { margin-bottom: 1.5rem; }
+  .form-rating { font-size: 0.8rem; color: rgba(248,246,241,0.4); margin-bottom: 0.7rem; display: flex; align-items: center; gap: 6px; }
+  .form-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--blanc); margin-bottom: 0.3rem; }
+  .form-subtitle { font-size: 0.83rem; color: rgba(248,246,241,0.4); font-weight: 300; }
+  .form-subtitle strong { color: var(--or); font-weight: 500; }
+  form { display: flex; flex-direction: column; gap: 0.85rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: rgba(248,246,241,0.38); }
+  input, select, textarea { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.11); border-radius: var(--rayon); padding: 0.68rem 0.9rem; font-size: 0.87rem; font-family: 'DM Sans', sans-serif; color: var(--blanc); outline: none; transition: border-color 0.2s, background 0.2s; width: 100%; }
+  input::placeholder, textarea::placeholder { color: rgba(248,246,241,0.18); }
+  input:focus, select:focus, textarea:focus { border-color: var(--or); background: rgba(255,255,255,0.1); }
+  select option { background: #1a1a1a; color: var(--blanc); }
+  textarea { resize: none; height: 65px; }
+  .btn-submit { background: var(--or); color: var(--noir); border: none; border-radius: var(--rayon); padding: 0.95rem; font-size: 0.93rem; font-weight: 600; font-family: 'DM Sans', sans-serif; cursor: pointer; margin-top: 0.2rem; transition: all 0.2s; }
+  .btn-submit:hover { background: var(--or-hover); transform: translateY(-1px); }
+  .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+  .form-guarantees { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.3rem; }
+  .form-guarantees span { font-size: 0.7rem; color: rgba(248,246,241,0.28); }
+  .success-msg { display: none; text-align: center; padding: 2.5rem 1rem; }
+  .success-icon { width: 60px; height: 60px; background: var(--or); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin: 0 auto 1.2rem; }
+  .success-msg h3 { font-family: 'Playfair Display', serif; color: var(--blanc); font-size: 1.5rem; margin-bottom: 0.7rem; }
+  .success-msg p { color: rgba(248,246,241,0.5); font-size: 0.9rem; }
+
+  /* VILLES */
+  .section-villes { padding: 5rem 0; background: var(--gris-bg); }
+  .section-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--or); margin-bottom: 0.8rem; display: block; }
+  .section-label-light { color: rgba(201,168,76,0.8); }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 2.5vw, 2.2rem); font-weight: 700; line-height: 1.2; margin-bottom: 2.5rem; }
+  .section-title-light { color: var(--blanc); }
+  .villes-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .ville-card { border: 1px solid var(--gris-clair); border-radius: var(--rayon-lg); padding: 1.3rem 1.5rem; text-decoration: none; color: var(--noir); background: var(--blanc); transition: all 0.2s; display: flex; flex-direction: column; gap: 3px; }
+  .ville-card:hover { border-color: var(--or); background: rgba(201,168,76,0.04); transform: translateY(-2px); box-shadow: var(--shadow); }
+  .ville-nom { font-weight: 500; font-size: 0.9rem; }
+  .ville-dept { font-size: 0.72rem; color: var(--gris); }
+
+  /* PRIX */
+  .section-prix { padding: 5rem 0; }
+  .prix-intro { color: var(--gris); font-size: 0.92rem; font-weight: 300; margin-top: -1.8rem; margin-bottom: 2.5rem; max-width: 650px; line-height: 1.7; }
+  .prix-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+  .prix-card { border: 1px solid var(--gris-clair); border-radius: var(--rayon-lg); padding: 2rem; display: flex; flex-direction: column; gap: 1rem; position: relative; }
+  .prix-card-featured { border-color: var(--or); background: rgba(201,168,76,0.03); }
+  .prix-badge-pop { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--or); color: var(--noir); font-size: 0.72rem; font-weight: 600; padding: 0.25rem 0.9rem; border-radius: 999px; white-space: nowrap; }
+  .prix-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; }
+  .prix-type { font-size: 0.78rem; color: var(--gris); font-weight: 300; margin-top: -0.5rem; }
+  .prix-range { display: flex; flex-direction: column; gap: 2px; padding: 1rem 0; border-top: 1px solid var(--gris-clair); border-bottom: 1px solid var(--gris-clair); }
+  .prix-from { font-size: 0.72rem; color: var(--gris); }
+  .prix-amount { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--noir); line-height: 1; }
+  .prix-to { font-size: 0.78rem; color: var(--gris); }
+  .prix-includes { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+  .prix-includes li { font-size: 0.83rem; color: var(--gris); font-weight: 300; }
+  .btn-primary { display: inline-block; background: var(--noir); color: var(--blanc); padding: 0.85rem 1.8rem; font-size: 0.88rem; font-weight: 500; border: none; border-radius: var(--rayon); cursor: pointer; text-decoration: none; transition: all 0.2s; text-align: center; }
+  .btn-or { background: var(--or); color: var(--noir); }
+  .btn-or:hover { background: var(--or-hover); box-shadow: 0 4px 16px rgba(201,168,76,0.3); }
+  .btn-large { font-size: 1rem; padding: 1.1rem 2.4rem; }
+  .prix-note { font-size: 0.85rem; color: var(--gris); background: var(--gris-bg); border: 1px solid var(--gris-clair); border-radius: var(--rayon); padding: 1rem 1.5rem; line-height: 1.65; }
+  .prix-note strong { color: var(--noir); }
+
+  /* AUTRES DEPTS */
+  .section-autres-depts { padding: 5rem 0; background: var(--gris-bg); }
+  .dept-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .dept-card { display: flex; align-items: center; gap: 0.9rem; border: 1px solid var(--gris-clair); border-radius: var(--rayon-lg); padding: 1.2rem 1.4rem; text-decoration: none; color: var(--noir); transition: all 0.22s; background: var(--blanc); }
+  .dept-card:hover { border-color: var(--or); transform: translateY(-2px); box-shadow: var(--shadow); }
+  .dept-icon { font-size: 1.3rem; flex-shrink: 0; }
+  .dept-info { flex: 1; min-width: 0; }
+  .dept-name { display: block; font-weight: 500; font-size: 0.88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dept-num { display: block; font-size: 0.7rem; color: var(--gris); margin-top: 2px; }
+  .dept-arrow { color: var(--or); font-size: 0.9rem; flex-shrink: 0; }
+
+  /* CTA FINAL */
+  .section-cta-final { background: var(--noir); padding: 5rem 0; }
+  .cta-final-inner { display: flex; justify-content: space-between; align-items: center; gap: 4rem; }
+  .cta-final-inner .section-title { margin-bottom: 0.8rem; }
+  .cta-final-desc { color: rgba(248,246,241,0.4); font-size: 0.88rem; }
+  .cta-final-actions { flex-shrink: 0; }
+
+  /* FOOTER */
+  footer { background: #080808; padding: 4rem 0 0; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem 3rem; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; }
+  .footer-brand p { font-size: 0.8rem; color: rgba(248,246,241,0.28); margin-top: 0.8rem; line-height: 1.7; max-width: 260px; }
+  .footer-links h4 { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(248,246,241,0.22); margin-bottom: 1rem; }
+  .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+  .footer-links a { font-size: 0.8rem; color: rgba(248,246,241,0.38); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--or); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.05); padding: 1.5rem 2rem; }
+  .footer-bottom p { max-width: 1200px; margin: 0 auto; font-size: 0.73rem; color: rgba(248,246,241,0.18); text-align: center; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .villes-grid { grid-template-columns: repeat(2, 1fr); }
+    .dept-grid { grid-template-columns: repeat(2, 1fr); }
+    .prix-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .cta-final-inner { flex-direction: column; text-align: center; }
+  }
+
+  @media (max-width: 900px) {
+    .nav-center { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 3rem 1.5rem 2rem; }
+    .hero-right { padding: 2rem 1.5rem 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; gap: 1.2rem; }
+    .stat-sep { display: none; }
+    .container { padding: 0 1.5rem; }
+    .section-villes, .section-prix, .section-autres-depts, .section-cta-final { padding: 4rem 0; }
+    .villes-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-inner { grid-template-columns: 1fr 1fr; padding: 0 1.5rem 2rem; }
+  }
+
+  @media (max-width: 560px) {
+    .villes-grid, .dept-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  document.getElementById('lead-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('.btn-submit');
+    const textEl = btn.querySelector('.btn-submit-text');
+    const loadEl = btn.querySelector('.btn-submit-loading');
+    textEl.style.display = 'none';
+    loadEl.style.display = 'inline';
+    btn.disabled = true;
+    try {
+      const response = await fetch(this.action, {
+        method: 'POST',
+        body: new FormData(this),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (response.ok) {
+        document.getElementById('form-container').style.display = 'none';
+        document.getElementById('success-msg').style.display = 'block';
+      } else {
+        throw new Error();
+      }
+    } catch {
+      textEl.style.display = 'inline';
+      loadEl.style.display = 'none';
+      btn.disabled = false;
+      alert('Une erreur est survenue. Veuillez réessayer.');
+    }
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  const header = document.querySelector('header');
+  window.addEventListener('scroll', () => {
+    header.style.boxShadow = window.scrollY > 20 ? '0 2px 20px rgba(0,0,0,0.1)' : 'none';
+  });
+</script>
