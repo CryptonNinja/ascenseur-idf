@@ -652,19 +652,22 @@ const description = "Installez un ascenseur privatif dans votre maison en Île-d
     .nav-center { display: none; }
     .hero { grid-template-columns: 1fr; min-height: auto; }
     .hero-left { padding: 4rem 1.5rem 2.5rem; }
-    .hero-right { padding: 2.5rem 1.5rem 3rem; }
+    .hero-right { padding: 2.5rem 1.5rem 3rem; margin: 0 1rem 1.5rem; }
     .form-row { grid-template-columns: 1fr; }
     .steps-grid { flex-direction: column; gap: 2rem; }
     .step-arrow { display: none; }
     .cards-grid { grid-template-columns: 1fr; }
     .aides-inner { grid-template-columns: 1fr; gap: 3rem; }
-    .temoignages-grid { grid-template-columns: 1fr; }
     .dept-grid { grid-template-columns: repeat(2, 1fr); }
-    .section-why, .section-steps, .section-aides, .section-temoignages, .section-departements, .section-faq, .section-cta-final { padding: 4rem 0; }
+    .section-why, .section-steps, .section-aides, .section-engagements, .section-departements, .section-faq, .section-cta-final { padding: 4rem 0; }
     .container { padding: 0 1.5rem; }
     .footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; padding: 0 1.5rem 2.5rem; }
     .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
     .stat-sep { display: none; }
+    .engagements-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .engagements-photo { display: none; }
+    .engagements-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .engagement { display: flex; flex-direction: column; background: var(--blanc); border: 1px solid var(--gris-clair); border-radius: var(--rayon-lg); padding: 1.5rem; }
   }
 
   @media (max-width: 560px) {
@@ -673,6 +676,7 @@ const description = "Installez un ascenseur privatif dans votre maison en Île-d
     .trust-bar { gap: 0.5rem; }
     .trust-bar span { font-size: 0.72rem; }
     .certifs { gap: 0.5rem; }
+    .hero-photo { max-width: 100%; }
   }
 </style>
 
